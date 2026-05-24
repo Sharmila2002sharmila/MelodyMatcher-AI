@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MelodyMatcher AI | V. Sharmila</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="/">
+        <span>MM</span>
+        <div>
+          <strong>MelodyMatcher AI</strong>
+          <small>by V. Sharmila</small>
+        </div>
+      </a>
+      <nav>
+        <a href="#analyzer">Analyzer</a>
+        <a href="#history">History</a>
+        <a href="#stack">ML Stack</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Web-based melody recognition ML project</p>
+          <h1>Upload a hum. Match its musical fingerprint.</h1>
+          <p>
+            MelodyMatcher AI cleans noisy MP3/WAV input, extracts pitch and chroma features,
+            visualizes the melody contour, and ranks similar reference songs using a custom
+            matching model.
+          </p>
+        </div>
+        <div class="hero-metrics" aria-label="Project capabilities">
+          <article><strong>MP3/WAV</strong><span>Audio support</span></article>
+          <article><strong>DTW + cosine</strong><span>Matching logic</span></article>
+          <article><strong>Noise gate</strong><span>Cleaner input</span></article>
+        </div>
+      </section>
+
+      <section class="workspace" id="analyzer">
+        <form id="uploadForm" class="upload-panel">
+          <label class="drop-zone" for="audioFile">
+            <input id="audioFile" name="file" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" required />
+            <span>Choose MP3 or WAV</span>
+            <strong id="fileName">Drop or select a humming clip</strong>
+            <small>Recommended: 5 to 30 seconds of clear melody</small>
+          </label>
+          <button type="submit">Analyze melody</button>
+          <p id="statusText" role="status">Ready for your audio sample.</p>
+        </form>
+
+        <section class="results-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Melody graph</p>
+              <h2>Pitch and energy visualization</h2>
+            </div>
+            <span id="tempoBadge">Tempo: -- BPM</span>
+          </div>
+          <canvas id="melodyChart" width="900" height="340" aria-label="Melody visualization"></canvas>
+        </section>
+      </section>
+
+      <section class="match-section">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">AI matches</p>
+            <h2>Closest reference songs</h2>
+          </div>
+          <span id="voiceBadge">Voiced signal: --</span>
+        </div>
+        <div id="matches" class="match-grid">
+          <article class="empty-card">Upload audio to see ranked melody matches.</article>
+        </div>
+      </section>
+
+      <section class="history-section" id="history">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Local upload history</p>
+            <h2>Recent analyses</h2>
+          </div>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section class="stack-section" id="stack">
+        <p class="eyebrow">Architecture</p>
+        <h2>Designed as an ML project, not a CLI wrapper</h2>
+        <div class="stack-grid">
+          <article><strong>FastAPI</strong><span>Backend API and web app server</span></article>
+          <article><strong>Librosa</strong><span>Pitch, tempo, chroma, and RMS features</span></article>
+          <article><strong>SciPy</strong><span>Band-pass filtering and noise reduction</span></article>
+          <article><strong>Scikit-learn</strong><span>Feature similarity scoring</span></article>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

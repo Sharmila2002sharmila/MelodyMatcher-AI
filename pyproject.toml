@@ -1,0 +1,10 @@
+[project]
+name = "melodymatcher-ai"
+version = "1.0.0"
+description = "A web-based ML melody matching system by V. Sharmila."
+authors = [{ name = "V. Sharmila", email = "sharmilasharmila9498@gmail.com" }]
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

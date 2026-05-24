@@ -1,0 +1,1 @@
+"""MelodyMatcher AI package."""
